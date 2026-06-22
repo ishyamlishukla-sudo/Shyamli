@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI CV Analyzer</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f7fa;
+      text-align: center;
+      padding: 30px;
+    }
+    textarea {
+      width: 80%;
+      height: 150px;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #0078d4;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 10px;
+      width: 80%;
+      display: inline-block;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🚀 AI CV Analyzer</h1>
+
+<p>Upload or paste CV</p>
+
+<input type="file" id="fileInput"><br><br>
+
+<textarea id="cvText" placeholder="Or paste CV text here..."></textarea><br>
+
+<button onclick="analyzeCV()">Analyze CV</button>
+
+<div class="result" id="output"></div>
+
+<script>
+function analyzeCV() {
+  let text = document.getElementById("cvText").value;
+
+  if (text === "") {
+    alert("Please paste CV text or upload file");
+    return;
+  }
+
+  // Simple extraction logic (basic demo)
+  let company = "Not found";
+  let role = "Not found";
+
+  let companyMatch = text.match(/(Google|Amazon|Microsoft|Infosys|TCS)/i);
+  let roleMatch = text.match(/(HR|Recruiter|Engineer|Manager|Developer)/i);
+
+  if (companyMatch) company = companyMatch[0];
+  if (roleMatch) role = roleMatch[0];
+
+  // Fake company data (demo)
+  let companyDetails = "";
+
+  if (company !== "Not found") {
+    companyDetails = `
+      <b>Company:</b> ${company}<br>
+      <b>About:</b> ${company} is a well-known global company.<br>
+      <b>Industry:</b> Technology / Services<br>
+      <b>Role Insight:</b> The role of ${role} involves key responsibilities in this organization.
+    `;
+  } else {
+    companyDetails = "Company not detected clearly from CV.";
+  }
+
+  document.getElementById("output").innerHTML = `
+    <h3>✅ Analysis Result</h3>
+    <p><b>Detected Role:</b> ${role}</p>
+    ${companyDetails}
+    <br><br>
+    ⚠️ Note: This is a demo version. Real web search requires API integration.
+  `;
+}
+
+// File upload reader
+document.getElementById("fileInput").addEventListener("change", function(event) {
+  let file = event.target.files[0];
+
+  if (!file) return;
+
+  let reader = new FileReader();
+
+  reader.onload = function(e) {
+    document.getElementById("cvText").value = e.target.result;
+  };
+
+  reader.readAsText(file);
+});
+</script>
+
+</body>
+</html>
+``
